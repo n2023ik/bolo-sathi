@@ -80,4 +80,5 @@ Always visible safety notice on every screen: **"Real jobs and scholarships neve
 | 7 | Consent-gated storage, `<18` guardian consent placeholder, view/export/delete, `"Status unavailable – check official portal."` | **Pass** | Verified `isStoragePermitted` blocks age `< 18` without guardian consent (`Placeholder – needs legal review.`) and `getStatusDisplay` returns exact portal fallback. |
 | 8 | Live browser microphone capture in Chrome headless sandbox | **Fail** | Browser Web Speech microphone hardware capture cannot run in headless server sandbox; verified via scripted pipeline + editable text fallback. |
 #   b o l o - s a t h i  
+ #   b o l o - s a t h i  
  
