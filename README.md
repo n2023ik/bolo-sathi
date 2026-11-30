@@ -1,84 +1,289 @@
-# BolSaathi — Voice-First AI Career & Scholarship Assistant (PWA)
+# BolSaathi — Voice-First AI Career & Scholarship Assistant 🇮🇳
 
-BolSaathi is an offline-ready Progressive Web App for Indian students looking for **internships, apprenticeships, entry-level jobs, and scholarships**. Students can speak in **Hindi, Hinglish, English (India), Marathi, and Tamil** to explore demo opportunities and review eligibility. They can also prepare application drafts, practice interviews, and track deadlines.
+> **Project Status: Under Active Development (Working Prototype)**
+>
+> BolSaathi is not yet a production-ready platform. Core prototype features are implemented, while UI/UX improvements, workflow refinement, voice reliability testing, and integration of verified live opportunities are ongoing.
 
----
+## Overview
 
-## Run with Docker
+BolSaathi is an offline-ready Progressive Web App (PWA) designed to help Indian students discover and understand **internships, apprenticeships, entry-level jobs, and scholarships** through multilingual voice and text interactions.
 
-```bash
-docker compose up --build
-```
+The platform focuses on students who face language barriers, limited career guidance, or difficulties navigating complex opportunity portals.
 
-Open `http://localhost:3000`. The Compose service builds the PWA and serves BolSaathi on port 3000. The home screen, demo listings, matching, and demo application flows work with no `.env` file or API keys. Online AI requests fall back to local replies when no key is configured.
+BolSaathi supports Hindi, Hinglish, English (India), Marathi, and Tamil.
 
-## Setup & Running Locally
+## The Problem
+
+Many Indian students struggle to find opportunities relevant to their education, skills, location, and financial circumstances.
+
+- Opportunities are scattered across multiple websites.
+- Eligibility requirements can be difficult to understand.
+- Students may be less comfortable using English-only platforms.
+- Application deadlines and required documents are easy to miss.
+- Students often lack personalized career guidance.
+
+## Our Solution
+
+BolSaathi aims to simplify opportunity discovery through a voice-first, student-friendly experience.
+
+Students can:
+
+1. Speak or type their career goals.
+2. Create and review their personal profiles.
+3. Discover relevant opportunities.
+4. Understand eligibility requirements.
+5. Prepare application drafts.
+6. Practice interview questions.
+7. Save applications and track deadlines.
+8. Follow a personalized career progression roadmap.
+
+## Current Product Status
+
+**Status: Working Prototype — Development in Progress**
+
+An initial functional prototype is available with six main screens, deterministic eligibility matching, multilingual browser voice integration, demo opportunities, and sandbox application workflows.
+
+However, BolSaathi is **not yet fully completed or publicly launched**.
+
+### Development Priorities
+
+- **UI/UX Improvements:** Refine visual design, navigation, accessibility, mobile responsiveness, and overall usability.
+- **Workflow Improvements:** Improve the complete journey from student onboarding to opportunity discovery, application guidance, and tracking.
+- **Voice Assistant:** Improve multilingual recognition, response quality, fallback handling, and real-device reliability.
+- **Verified Opportunity Data:** Integrate genuine internships, apprenticeships, entry-level jobs, and scholarships from trusted sources.
+- **AI Assistance:** Improve conversational guidance and interview preparation while maintaining privacy and cost controls.
+- **Testing:** Expand functional, accessibility, performance, privacy, and user-acceptance testing.
+- **Production Readiness:** Implement secure backend services, authenticated integrations, monitoring, and deployment safeguards where required.
+
+**Important:** The current opportunity dataset contains 16 fictional demonstration listings. Sandbox submissions are not real applications.
+
+## Key Features
+
+### 1. Home — Voice Assistant
+- Multilingual voice and text interactions
+- Microphone interface with waveform animation
+- Editable live transcription
+- Spoken response playback
+- Hindi, Hinglish, English, Marathi, and Tamil support
+- Text input fallback
+- Demonstration mode
+- Optional AI-powered chat
+
+### 2. Student Profile
+- Educational qualification and field of study
+- City, state, and age
+- Study year and annual family income
+- Preferred opportunity categories
+- Stipend preferences
+- Confirmation of uncertain information
+
+### 3. Discover Opportunities
+- Internships
+- Apprenticeships
+- Entry-level jobs
+- Scholarships
+- Deterministic eligibility matching
+- Matched / Not Matched / Information Needed results
+- Explanation of eligibility criteria
+- Personalized Career Progression Roadmap
+
+Current listings are clearly labelled:
+
+**DEMO DATA – not a live opportunity.**
+
+### 4. Application Assistance
+- Application draft preparation
+- Review of important details
+- Explicit confirmation before sandbox submission
+- Official portal guidance
+- Safe external application links
+
+Sandbox submissions are labelled:
+
+**SANDBOX – no real application sent.**
+
+### 5. My Applications
+- User-maintained application tracking
+- Document preparation checklist
+- Deadline reminders
+- Local calendar export using ICS
+- Application status management
+
+Application statuses are not automatically verified against employer portals.
+
+### 6. Interview & Privacy
+- One-question-at-a-time interview practice
+- Feedback on clarity, relevance, and structure
+- Optional OpenAI-powered interview coaching
+- Local-storage consent controls
+- JSON data export
+- Local data deletion
+- Guardian-consent placeholder requiring legal review
+
+## Technology & Architecture
+
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite, TypeScript |
+| Application Type | Progressive Web App |
+| Speech Recognition | Browser Web Speech API |
+| Text-to-Speech | Browser Speech Synthesis |
+| AI Chat | Optional OpenAI or Groq integration |
+| Eligibility Matching | Deterministic rule-based matching |
+| Demo Data | Local JSON dataset |
+| Local Persistence | Browser localStorage |
+| Application Submission | MockSubmissionAdapter |
+| Calendar Reminders | ICS file generation |
+| Containerization | Docker and Docker Compose |
+
+## Installation
+
+### Requirements
+
+- Node.js and npm
+- Modern web browser
+- Optional Docker installation
+- Optional API credentials for online AI features
+
+### Run Locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` in a modern browser. Demo matching, sandbox applications, reminders, and on-device interview feedback work without an API key.
+Open:
 
-For OpenAI home chat and optional interview coaching, copy `.env.example` to `.env.local`, set `OPENAI_API_KEY` to your OpenAI Platform API key, and restart Vite. The default model is `gpt-4o-mini`. Home chat sends recent conversation turns and the recognized qualification, when available. Hinglish replies use Roman script even when browser speech recognition transcribes the input in Devanagari. In **Interview & Privacy**, select **Use OpenAI feedback** before submitting a practice answer.
+```text
+http://localhost:3000
+```
 
-Set `GROQ_API_KEY` in the server's environment to use Groq for home chat. The default Groq model is `openai/gpt-oss-120b`. The microphone and spoken replies use browser speech features.
+### Run with Docker
 
-The AI endpoints run with Vite development and preview. A static deployment of `dist/` supports on-device coaching. To enable the server routes in production, host them with authenticated access and request limits.
+```bash
+docker compose up --build
+```
 
-To create an optimized production PWA build and preview it locally:
+Then open:
+
+```text
+http://localhost:3000
+```
+
+### Production Build
 
 ```bash
 npm run build
 npm run preview
 ```
 
+## Optional AI Configuration
+
+The core demo workflows do not require paid AI services or API keys.
+
+For optional AI features:
+
+1. Copy `.env.example` to `.env.local`.
+2. Configure `OPENAI_API_KEY` for OpenAI-powered chat and optional interview coaching.
+3. Configure `GROQ_API_KEY` in the server environment if using Groq.
+4. Restart the development server.
+
+The documented default OpenAI model is `gpt-4o-mini`, and the default Groq model is `openai/gpt-oss-120b`.
+
+**Security:** Never commit API keys, secrets, or populated environment files to GitHub. Production AI requests require a secure server environment, authentication, and request limits.
+
+## Offline Support and Limitations
+
+- Local demonstration listings and rule-based matching can work without an online AI connection.
+- Supported browser speech features may require connectivity and browser-specific services.
+- Microphone availability varies by browser and device.
+- Text input remains available when speech recognition is unsupported.
+- Local data persistence requires appropriate consent.
+- Full production offline reliability requires further device testing.
+
+## Prototype Acceptance Tests
+
+| Area | Reported Result |
+|---|---|
+| Vite build and initial bundle size | Pass |
+| Six screens and anti-fraud notice | Pass |
+| Multilingual provider interfaces | Pass |
+| Unconfirmed profile field handling | Pass |
+| Eligibility matching across 16 demo listings | Pass |
+| Sandbox submission confirmation | Pass |
+| Consent-gated local storage | Pass |
+| Headless browser microphone hardware capture | Not verified |
+
+These results describe prototype-level testing. Additional end-to-end testing on real devices is required before production launch.
+
+## Future Development Roadmap
+
+### Phase 1 — UI/UX and Core Workflows
+- Improve dashboard and navigation
+- Optimize the mobile experience
+- Refine onboarding and student profiles
+- Improve discovery, application, and tracking flows
+
+### Phase 2 — Voice and AI Improvements
+- Enhance multilingual conversations
+- Improve speech recognition reliability
+- Evaluate BHASHINI integration
+- Improve interview coaching and personalized guidance
+
+### Phase 3 — Verified Opportunities
+- Integrate trusted internship and apprenticeship sources
+- Integrate verified scholarship information
+- Add employer career opportunities
+- Validate source authenticity and listing expiry
+- Improve eligibility filtering
+
+### Phase 4 — Testing and Pilot Launch
+- Complete functional and security testing
+- Test on budget Android smartphones
+- Run student usability sessions
+- Collaborate with college placement cells
+- Collect feedback and improve the product
+
+### Phase 5 — Production Expansion
+- Build secure production integrations
+- Add scalable opportunity ingestion
+- Improve monitoring and analytics
+- Expand support for additional Indian languages
+- Explore partnerships with educational institutions
+
+## Initial Launch Plan
+
+BolSaathi plans to begin with a 90-day campus pilot after the essential workflows and verified opportunity integrations are ready.
+
+**Days 1–30:** Refine the product, test Hindi and Hinglish support, curate verified opportunities, and approach college placement cells.
+
+**Days 31–60:** Conduct campus demonstrations, invite early student users, collect feedback, and measure successful opportunity matching.
+
+**Days 61–90:** Improve the platform based on real user feedback, assess engagement, and explore expansion through participating colleges.
+
+The initial proposed pilot targets three colleges, with up to 600 student invitations and a goal of 100 students reviewing an opportunity match. These are planning targets, not achieved user metrics.
+
+## Safety and Privacy
+
+BolSaathi is designed around student safety and transparency.
+
+- Clearly distinguish demo data from real opportunities.
+- Require confirmation before consequential actions.
+- Avoid automatically submitting applications without permission.
+- Explain eligibility rather than making unsupported guarantees.
+- Provide data controls and privacy notices.
+- Direct users to trusted official sources.
+
+**Safety Notice: Real jobs and scholarships never ask you to pay.**
+
+## Project Vision
+
+Our vision is to make career and educational opportunities easier to discover, understand, and pursue for every Indian student, regardless of language, location, or technical confidence.
+
+BolSaathi is being developed toward a future where students can simply ask for opportunities in their preferred language and receive clear, relevant, and actionable guidance.
+
 ---
 
-## Key Features & Six Screens
+**BolSaathi — Speak. Discover. Learn. Apply.**
 
-1. **Home**: Large microphone tap target, CSS waveform animation, live **editable** transcript box, voice replay, automatic mixed-language handling (`hi`, `hinglish`, `en`, `mr`, `ta`), text input fallback, two-failure noise recovery prompt, and an interactive **Demo Mode** toggle executing 5 scripted utterances through the live extraction/matching/sandbox pipeline.
-2. **Profile**: Editable qualification, field/stream, city/location, state, age, study year, annual family income, opportunity preferences, and stipend preference. Speech-extracted or low-confidence critical fields are visibly flagged as **Unconfirmed** until reviewed.
-3. **Discover**: Deterministic eligibility matching (`Matched`, `Not Matched`, `Information Needed`) across 16 fictional Indian listings in `src/data/demo.json`, clear satisfied/unmet/unknown criteria explanations, strict `DEMO DATA – not a live opportunity.` notices, and the **Personalized Career Progression Roadmap** tailored to the student's profile and chosen goal track.
-4. **Apply**: Full draft readback of consequential details before any action. Supports `MockSubmissionAdapter` (`SANDBOX – no real application sent.`) gated by explicit confirmation (`Confirm Submission` button or spoken/typed `Yes`/`Haan`/`Confirm`) and safe external portal guidance (`I can't submit this directly. I'll open the official page and guide you step by step.`).
-5. **My Applications**: Tracks only user-entered application statuses (`Status unavailable – check official portal.` fallback when blank), interactive document checklists, and local `.ics` calendar deadline reminders.
-6. **Interview & Privacy**: One-question-at-a-time interview coach giving supportive feedback on **Clarity**, **Relevance**, and **Structure** (never criticizing accents or grammar), plus explicit local-storage consent, under-18 guardian consent (`Placeholder – needs legal review.`), JSON export, and one-tap data deletion.
-
-Always visible safety notice on every screen: **"Real jobs and scholarships never ask you to pay."**
-
----
-
-## Browser Support & Known Limitations
-
-- **Speech Recognition (`SpeechProvider`)**: Uses browser Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`), best supported in Google Chrome and Microsoft Edge on Android and desktop over HTTPS/`localhost`. Browsers without Web Speech API automatically fall back cleanly to the live editable text input and Demo Mode.
-- **Text-to-Speech (`TTSProvider`)**: Uses browser `window.speechSynthesis`. When a native Hindi, Marathi, or Tamil voice pack is missing on a user's OS/browser, BolSaathi displays an inline notice and continues rendering native-script text on screen.
-- **Demo Data & Sandbox**: All 16 opportunities are marked `is_demo: true` (`DEMO DATA – not a live opportunity.`), and `Verified` badges are strictly suppressed unless `is_demo === false` and hostname matches `*.gov.in`.
-- **Offline Storage**: Profile, applications, and roadmap progress persist locally in `localStorage` only after explicit consent (and guardian consent placeholder if age < 18).
-
----
-
-## Future Production Integration Points
-
-- **BHASHINI ASR / TTS**: Swap `BrowserWebSpeechProvider` and `BrowserSpeechSynthesisProvider` via the `SpeechProvider` and `TTSProvider` interfaces in `src/services/voiceService.ts` to support regional Indian ASR/TTS over BHASHINI APIs.
-- **Opportunity matching**: The current app uses deterministic profile extraction and eligibility checks. OpenAI generates home chat replies and opt-in interview coaching.
-- **Live Verified Opportunities**: Feed verified government (`*.gov.in` — NCS, NATS/NAPS, NSP) and vetted employer feeds with `is_demo: false`.
-- **Authenticated Submission Adapters**: Implement official portal API adapters conforming to `SubmissionAdapter` (`src/services/submissionAdapter.ts`) alongside explicit readback and confirmation safeguards.
-
----
-
-## Acceptance Test Checklist
-
-| # | Acceptance Criterion | Result | Notes |
-| --- | --- | --- | --- |
-| 1 | Zero-backend Vite SPA runs with `npm install && npm run dev` (`< 300 KB` gzipped) | **Pass** | Verified `npm run build` total initial gzipped JS+CSS+HTML = `179.71 KB` (`dist/sw.js` & `dist/manifest.webmanifest` generated). |
-| 2 | Six screens + Blue/White/Saffron accessible UI + permanent anti-fraud banner | **Pass** | `Home`, `Profile`, `Discover` (with `CareerRoadmapSection`), `Apply`, `My Applications`, `Interview & Privacy`; `"Real jobs and scholarships never ask you to pay."` rendered globally. |
-| 3 | Interchangeable `SpeechProvider` / `TTSProvider`, 5 languages + Hindi greeting + 2-failure recovery + voice check | **Pass** | Tested automatic detection across `hi`, `hinglish`, `en`, `mr`, `ta`; `INITIAL_GREETING`, `FAILURE_RECOVERY_MESSAGE`, and `checkVoiceAvailability` implemented. |
-| 4 | `Extractor` never guesses critical fields; missing/low confidence stays Unconfirmed; `"Maine suna: ... Sahi hai?"` | **Pass** | Verified via automated test: missing confidence marks `qualification` & `location` `confirmed: false`; Step 3 (`0.52` conf) flags ₹20L income `Unconfirmed` + `misheardFlag: true`; Step 4 corrects to ₹2L (`confirmed: true`). |
-| 5 | Deterministic matching (`Matched`, `Not Matched`, `Information Needed`) across >=15 `demo.json` listings + `Verified` guard | **Pass** | Verified 16 demo items (`is_demo: true`); `isVerifiedGovOpportunity` strictly requires `is_demo === false && *.gov.in`. |
-| 6 | Safe Apply (`MockSubmissionAdapter` sandbox + explicit Yes/Confirm + external official guide) | **Pass** | Verified `MockSubmissionAdapter` rejects `explicitConfirmed: false` and issues `SBX-...` receipt only after confirmation; external mode shows exact notice + user-clicked link. |
-| 7 | Consent-gated storage, `<18` guardian consent placeholder, view/export/delete, `"Status unavailable – check official portal."` | **Pass** | Verified `isStoragePermitted` blocks age `< 18` without guardian consent (`Placeholder – needs legal review.`) and `getStatusDisplay` returns exact portal fallback. |
-| 8 | Live browser microphone capture in Chrome headless sandbox | **Fail** | Browser Web Speech microphone hardware capture cannot run in headless server sandbox; verified via scripted pipeline + editable text fallback. |
-#   b o l o - s a t h i  
- #   b o l o - s a t h i  
- 
+*Built for Indian students. Currently under active development.*
