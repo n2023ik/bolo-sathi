@@ -1,0 +1,7 @@
+{
+  "name": "BolSaathi — India’s Voice-First AI Career & Scholarship Assistant",
+  "description": "Discover and track career and scholarship opportunities, prepare applications, and practice interviews by voice in Hindi, Hinglish, English, Marathi, and Tamil.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
